@@ -249,3 +249,89 @@ body {
   .letter { box-shadow: none; }
 }
 .letter > * { position: relative; }
+
+
+/* ===== "cool" template, layered over the base styles ===== */
+body {
+  background: #14122b;
+  background-image:
+    radial-gradient(600px 420px at 12% 8%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%),
+    radial-gradient(520px 420px at 92% 18%, rgba(255,122,89,.35), transparent 70%),
+    radial-gradient(640px 520px at 50% 108%, rgba(63,182,168,.35), transparent 70%);
+  background-attachment: fixed;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .08;
+  background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px); background-size: 22px 22px;
+}
+.dust i { background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 70%); }
+.hint { color: rgba(255,255,255,.7); }
+.envelope { filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+.envelope-stage::before {
+  content: "A little note, just for you"; font-family: var(--serif); font-weight: 600;
+  color: #fff; font-size: clamp(22px, 5.6vw, 30px); letter-spacing: .2px; margin-bottom: 6px;
+}
+
+.letter-stage { padding-top: 34px; }
+.letter {
+  max-width: 660px; border-radius: 30px; background: #fffdf8;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
+}
+.letter::before {
+  height: 230px; opacity: 1; border-radius: 0;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(255,255,255,.22) 0 40px, transparent 41px),
+    radial-gradient(circle at 86% 20%, rgba(255,255,255,.18) 0 26px, transparent 27px),
+    linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #ff7a59));
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+}
+.draft-banner { position: relative; z-index: 1; background: rgba(255,255,255,.9); }
+.letter-head { border-bottom: 0; padding-bottom: 8px; margin-bottom: 18px; }
+.pair { gap: 4px; margin: 8px auto 18px; }
+.pair::before { display: none; }
+.polaroid {
+  margin: 0; background: #fff; padding: 10px 10px 8px; border-radius: 6px; position: relative;
+  box-shadow: 0 18px 30px -14px rgba(0,0,0,.55);
+}
+.polaroid.me { transform: rotate(-7deg) translateY(6px); }
+.polaroid.you { transform: rotate(6deg); }
+.polaroid .av, #me, #portrait {
+  width: 128px; height: 128px; border-radius: 4px; transform: none; box-shadow: none; background: #eee;
+}
+.polaroid figcaption {
+  font-family: var(--hand); font-weight: 700; font-size: 22px; color: #3b3530; text-align: center; margin-top: 6px; line-height: 1;
+}
+.tape {
+  position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255,220,120,.75); box-shadow: 0 2px 4px rgba(0,0,0,.12); z-index: 2;
+}
+.polaroid.you .tape { background: rgba(140,200,255,.75); transform: translateX(-50%) rotate(5deg); }
+.bond { margin: 0 -14px; z-index: 3; align-self: center; width: 48px; height: 48px; }
+.sticker { right: -46px; top: -18px; background: #ff7a59; color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 0; }
+.team-chip, .since { margin: 0; }
+.since {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: #fff1d6; color: #8a5a00;
+}
+.salutation { margin-top: 6px; }
+.part {
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(0,0,0,.05) 31px 32px);
+  padding: 4px 2px 6px;
+}
+.part p { line-height: 32px; }
+.signoff {
+  margin-top: 26px; padding: 18px 20px; border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 8%, white); border: 1px dashed color-mix(in srgb, var(--accent) 35%, white);
+}
+.sig-img { max-width: 200px; }
+.actions { border-top: 0; justify-content: center; }
+.btn { padding: 12px 18px; }
+.btn.primary { box-shadow: 0 10px 20px -10px var(--accent); }
+@media (max-width: 420px) {
+  .polaroid .av, #me, #portrait { width: 104px; height: 104px; }
+  .sticker { right: -10px; top: -26px; }
+}
+@media print {
+  body { background: #fff !important; } body::after { display: none; }
+}
