@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>A note for you</title>
+<meta name="description" content="A personal note, with thanks.">
+<meta property="og:title" content="A note for you">
+<meta property="og:description" content="A personal note from Gokul, with thanks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gokulnath20.github.io/thank-you/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4ede2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/card.css">
+</head>
+<body class="stage-envelope">
+  <div class="dust" aria-hidden="true"></div>
+
+  <main id="envelope-stage" class="envelope-stage" hidden>
+    <button class="envelope" id="envelope" type="button" aria-label="Open your note">
+      <span class="env-back"></span>
+      <span class="env-letter"><span class="env-letter-lines"></span></span>
+      <span class="env-pocket"></span>
+      <span class="env-flap"></span>
+      <span class="env-front">
+        <span class="env-for">For <span data-field="call"></span></span>
+      </span>
+      <span class="env-seal" aria-hidden="true">G</span>
+    </button>
+    <p class="hint">Tap the envelope to open</p>
+  </main>
+
+  <main id="letter-stage" class="letter-stage" hidden>
+    <article class="letter">
+      <div class="draft-banner" id="draft-banner" hidden>Preview: messages and signature still to come</div>
+      <header class="letter-head">
+        <p class="eyebrow" data-field="team"></p>
+        <h1 data-field="name"></h1>
+        <p class="role" data-field="role"></p>
+      </header>
+      <p class="salutation">Dear <span data-field="call"></span>,</p>
+      <div id="parts"></div>
+      <div id="ps" class="part ps"></div>
+      <footer class="signoff">
+        <p class="with">With gratitude,</p>
+        <div id="signature"></div>
+        <p class="from">Gokul</p>
+        <p class="date">29 December 2026</p>
+      </footer>
+      <nav class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/gokulnath-vina/" target="_blank" rel="noopener">Keep in touch on LinkedIn</a>
+        <button class="btn" id="replay" type="button">Open it again</button>
+      </nav>
+    </article>
+  </main>
+
+  <main id="locked-stage" class="locked-stage" hidden>
+    <div class="locked-card">
+      <div class="locked-seal" aria-hidden="true">G</div>
+      <h1>This note is private</h1>
+      <p>It opens only from the full link it was sent with. Please open the link exactly as you received it.</p>
+    </div>
+  </main>
+
+  <script type="text/plain" id="sealed">I3n0Q4lz1PTPlVuqpjOUK4D+YdNhic7PYzQk3rB7ZPDr4LBbdyqaa5mEJxOhaRYc34N5dTj5hNuABmkOsdd/OxVf2BTVZR7tKlQFwNd7JOcf+n/Ezp/3hEsk34fDenw0iqsTgsCIw8quG68O9GTfhhpUPkozvo6WmTqSEZJ0H92iKC8QeESAnv0kczZ4971K0mSnme6WzYSI/VH99JPjCU4HVED1EMhrkW5SyvQXYvVir2H/twCV4Tx9WrVnMN9RkYe3uuP1/0Uc2Sc/0JHnk0cb/wVOI5Be1o0xseSxb4pcMxa9v6Afd4PKmsG0OfaAOdEXcVjvvXq7GwIPQTExZriy7Cjd/T0pKKHPqIYnTkWpDCc1X2vvwpZGHMqingXsqCRPH1qQBwCZM3tCZUeluy65mKAJlz8D+yK4E5iJwHo6H5yUtgYj+q59rn8ubnw4jQUecQY2LMNK1W34vb6jN8CuYfG7hy9+4hPEbRPLEYE35IC4+F/UjJS+PhXm3hYSAUtlsyEmXU3eaUUr8Fnkua9WzTRPFsdyjqqGBuGlqGS9Y3uhIZTxsbQDRaeGnIvo3H0ipqJbnEF2iuNS6Y+WC4u8cGGVPH620jMpoatnFKNnLdqbC06cTI0JVTJ+SGxED77zwqRBR4gNJmjCdDsmFQNQe2XCF0EQMaJ0TKMZ8ADsHGNHJg1j5iTP7mB8RS5dujeqnJ4x88ApBvmd/KcSQT2sA7oi96ZGytWvvdUzCt/DMUwr/MmcMK8zcm9k+2/wNJb7BlcF9ck47pnxthWHUsnMUB3O1UTeBNfkSEkZ2/2++LzYYIlk5kj7bgWGb0R5v0aYGveb4aJnU12uGAm8yUU0JP5AnQPM6WJtsOy4yQ+/9MvmMasbNsgPq3QwuhI5Gr9JJ5VPmozrZJt1TqfiEKTKqjxRS5+izPJktPtmOrlJDFljiVLBaAMEayqhUkRzNyyDqUXwp/FHxYweRkDeiq0Rig0isg==</script>
+  <script src="../assets/card.js"></script>
+</body>
+</html>
