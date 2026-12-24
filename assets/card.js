@@ -94,6 +94,45 @@
     }, reduced ? 0 : 1900);
   }
 
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = src; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function savePdf() {
+    var btn = $('save-pdf'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Preparing your PDF…';
+    try {
+      if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      var letter = document.querySelector('.letter');
+      var canvas = await window.html2canvas(letter, {
+        scale: 2, backgroundColor: '#fffdf8', useCORS: true,
+        ignoreElements: function (el) { return el.classList && (el.classList.contains('actions') || el.id === 'draft-banner'); }
+      });
+      var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      var pw = 210, ph = 297, m = 12, w = pw - m * 2;
+      var h = canvas.height * w / canvas.width;
+      var img = canvas.toDataURL('image/jpeg', 0.92);
+      if (h <= ph - m * 2) {
+        pdf.addImage(img, 'JPEG', m, m, w, h);
+      } else {
+        // Tall cards: shrink to fit one page so the letter stays whole.
+        var fh = ph - m * 2, fw = canvas.width * fh / canvas.height;
+        pdf.addImage(img, 'JPEG', (pw - fw) / 2, m, fw, fh);
+      }
+      var who = (document.querySelector('[data-field="call"]').textContent || '').replace(/[^\w .-]/g, '').trim();
+      pdf.save('A note for ' + (who || 'you') + ' from Gokul.pdf');
+    } catch (e) {
+      window.print();
+    } finally {
+      btn.disabled = false; btn.textContent = label;
+    }
+  }
+
   function replay() {
     var env = $('envelope');
     env.classList.remove('open');
@@ -115,6 +154,7 @@
       show('envelope-stage');
       $('envelope').addEventListener('click', openEnvelope);
       $('replay').addEventListener('click', replay);
+      $('save-pdf').addEventListener('click', savePdf);
     } catch (e) {
       locked();
     }
