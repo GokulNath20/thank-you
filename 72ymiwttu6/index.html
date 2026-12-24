@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/card.css?v=cfe571dd">
+<link rel="stylesheet" href="../assets/card.css?v=a6149b02">
 </head>
 <body class="stage-envelope">
   <div class="dust" aria-hidden="true"></div>
@@ -43,7 +43,13 @@
     <article class="letter">
       <div class="draft-banner" id="draft-banner" hidden>Preview: messages and signature still to come</div>
       <header class="letter-head">
-        <div class="portrait-wrap"><div class="portrait" id="portrait" hidden></div><span class="sticker">Thank you!</span></div>
+        <div class="pair">
+          <div class="av" id="me"></div>
+          <span class="bond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+          <div class="av portrait" id="portrait"></div>
+          <span class="sticker">Thank you!</span>
+        </div>
+        <p class="pair-caption">Gokul &amp; <span data-field="call"></span></p>
         <h1 data-field="name"></h1>
         <p class="role"><span data-field="role"></span></p>
         <p class="team-chip" data-field="team"></p>
@@ -72,7 +78,7 @@
     </div>
   </main>
 
-  <script type="text/plain" id="sealed">mbM7LkS6FZ2W3Z2QjDhLOqPQ+dDsfVHp+bypFJ4LYX2LZ5JGBnahseRRDaCAhM4DLqx9B+NnnpnQT5p1FGLz7KRapmX2ck4BKWarSwBUIlAMP1a96riCDi1GZal0YOEM5mi6dr6UebQCd/0WK1DFxxJLQk2X9jJGuqj80J+p5uiF1if2yXFqtvL+2rFUeBoA1wBs5PHDpJZiQg9V/+Blk8yIZ5mdHFRcKHTMgL+J/AggM66/vRiziUiBYugOYPG3LsQ1YlYCHtUpQNcUS2phL5mNO5JmAE50Z6RJvDPAshlbRS4+snqVWslHTLAFY8+yEFimx5jPJ07gVG55YgfTvmOTXiEivq5EnDj80ulFSYfx6ZbJQEAtGD+HJYgao7IOWygob6OZw9WQJyFaJXjUj6Rn5ji4n/OKXvBCL51D4CGMiDBI0Y6/JuF7B1bE5/Oetnkb/0HmdEn3Yt548j7khkOS20UGG7zlsjJboXi5EuJC6Ciyc/VX9yG1Q4batq8geCaTI1EADRHIlKC4QMV/jJq9TwPlt4rtYlyC63DoL9ALTaP88A4mKlWLf7u9cJl76eH/XPKa6Z1y/Nho9/EkPy0szwk=</script>
-  <script src="../assets/card.js?v=cfe571dd"></script>
+  <script type="text/plain" id="sealed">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</script>
+  <script src="../assets/card.js?v=a6149b02"></script>
 </body>
 </html>

@@ -40,15 +40,14 @@
       return '<section class="part">' + (p.h ? '<h2>' + p.h + '</h2>' : '') + p.html + '</section>';
     }).join('');
     $('ps').innerHTML = c.ps || '';
+    if (c.me) $('me').innerHTML = c.me; // drawn at build time from fixed shapes
     if (c.avatar) {
-      $('portrait').innerHTML = c.avatar; // drawn at build time from fixed shapes
-      $('portrait').hidden = false;
+      $('portrait').innerHTML = c.avatar;
     } else if (c.photo) {
       var ph = new Image();
       ph.alt = '';
       ph.src = c.photo;
       $('portrait').appendChild(ph);
-      $('portrait').hidden = false;
     }
     $('draft-banner').hidden = !c.draft;
     var sig = $('signature');
