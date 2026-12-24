@@ -157,10 +157,10 @@ body {
 .bond {
   position: relative; z-index: 2; width: 46px; height: 46px; margin: 0 -10px; border-radius: 50%;
   background: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px -6px rgba(0,0,0,.35);
-  animation: beat 1.6s ease-in-out infinite 1.4s;
+  animation: nudge 2.4s ease-in-out infinite 1.4s;
 }
-.bond svg { width: 24px; height: 24px; fill: #ff5d7a; }
-@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+.bond svg { width: 24px; height: 24px; stroke: var(--accent); }
+@keyframes nudge { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
 .pair-caption { margin: 14px 0 10px; font-family: var(--hand); font-weight: 700; font-size: 24px; color: #6b6257; }
 .sticker {
   position: absolute; right: -40px; top: -10px; transform: rotate(10deg); z-index: 3;
