@@ -40,7 +40,11 @@
       return '<section class="part">' + (p.h ? '<h2>' + p.h + '</h2>' : '') + p.html + '</section>';
     }).join('');
     $('ps').innerHTML = c.ps || '';
-    if (c.me) $('me').innerHTML = c.me; // drawn at build time from fixed shapes
+    if (c.me && c.me.indexOf('data:image/') === 0) {
+      var mi = new Image(); mi.alt = ''; mi.src = c.me; $('me').appendChild(mi);
+    } else if (c.me) {
+      $('me').innerHTML = c.me; // drawn at build time from fixed shapes
+    }
     if (c.avatar) {
       $('portrait').innerHTML = c.avatar;
     } else if (c.photo) {
