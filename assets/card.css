@@ -136,6 +136,11 @@ body {
   border: 1px dashed #e2c06b;
 }
 .letter-head { text-align: center; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+.portrait {
+  width: 116px; height: 116px; margin: 0 auto 16px; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--accent), 0 10px 24px -8px rgba(0,0,0,.35);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .eyebrow { margin: 0 0 10px; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--accent); font-weight: 500; }
 .letter-head h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 7vw, 38px); line-height: 1.15; }
 .role { margin: 8px 0 0; color: var(--muted); font-size: 14px; }

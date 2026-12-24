@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/card.css?v=c12e593c">
+<link rel="stylesheet" href="../assets/card.css?v=262ea0db">
 </head>
 <body class="stage-envelope">
   <div class="dust" aria-hidden="true"></div>
@@ -42,6 +42,7 @@
     <article class="letter">
       <div class="draft-banner" id="draft-banner" hidden>Preview: messages and signature still to come</div>
       <header class="letter-head">
+        <div class="portrait" id="portrait" hidden></div>
         <p class="eyebrow" data-field="team"></p>
         <h1 data-field="name"></h1>
         <p class="role" data-field="role"></p>
@@ -70,7 +71,7 @@
     </div>
   </main>
 
-  <script type="text/plain" id="sealed">rN4fhFkO/RJpn6LNgVZPNqJJyRbQ1Zumjwyc3lW2wCih94pqzuUYZD/rS8WX3a4G0YMjIZZjELg2xiVj8oqQLR/XbmQt69s+xSic5MHJKL8A5C/8QcTXKPI+Boh4yhvAf1xoe8qdyuz7CoJpotIJUuZE0CY3sCqFj3zjinEuaUSK3EtGR87gsBhSWaZE335qsK3zQ9Q33Fkvu6PO7o2xTCSYkdyXfViJDVL/zZFqL/0tOOO2nxEB9v1IBh0yYtVjDPmfEzVSkSPD3473Dk5IN45Hsx9UaA+ohZxjmFKDpexymvlqmyYVLy6BeokyB5IexmL1Q35uSbUGD0MkRIXgBA9/3DFkWu587yTB2hi6+G0d79bGFoLvhK4Ks+WdHkcUP7EwQnAl2RR2O+5G+ObhAf5KtC20Gw2OLmaAImnncT69ko1e7aRMkZ85MuJ2M1q68Ky2HKLk32p7L407Jk79k/oNlhFiQgZ0xRyDveDOo6BrJd2e529kdGWPRwBMU1WrJa+z4XmmigYKf8nzFoWIFEq0MUPJS18LHqpBeBbAyKk4dWt5P0G3tHoEmTj4zeEbnDW5VKDzTE/tfrnqWVZ9t14UJ9bW9VmyJuv0eb2gPbo2lo5ukN9e2A7uzgttaauTXHtV+kTp/+KVoNXtmw62G/52REmNpUGxjBggSiMAnzW5jsubAv4AKfZMq3etfmRXD9povXF0/qiBNewCW3RJZFBnKDue1SNKlsA+a4OJ0qux8FH3tPAzSP8ZyiTkXJBbl7jNgec30oDc3bWvOs1dldlB76x3DOkEWHS+NHOJr9o8y1IMF5/kHSCNvmVbEBI9DkLvDkVdS3/qW+oS8WtQmJeog1hbLZIriq0x1ih5yeWvNH3OpPtRK+23cjMh6lZRkpqfO8ZMK8b2t6yHHScMShcxF9THSoOqDfLJbtcxtVEB4YPw77Avo0k2HAGyscsmUmzH+6t5gNaKfl5CV9rdzKuXNg==</script>
-  <script src="../assets/card.js?v=c12e593c"></script>
+  <script type="text/plain" id="sealed">x9SYeiYu7HM54reLDYZXJDPkxs8vDCZmwudtsI98xXUdFSySWNsHHdNqt+eTzt+bUQ/IWXiHKk2vq0aYEPj+Aj6LtgxxW7LPevCp6N2d+owJUOlnD97sWeUCWswmu4Z+etJPA7OZOgXnTPdO8J/jNEgPuqjfYXzIpMkwHfuq4u8XGX7NghFsXREfmjI1IUT8ccPj7FLwizMn0fc9Wy3U8tPr3qNDagfYi1vZrUa+0oPjs4bSq80ioNDt1GTc+fZXECSImrCK1CDhPKSI6VvuvvZOWG4vWA0E355Fx2nJ2o39I7vpT/VxM+e4kElnzNWPyLuWDSrtwWs56NOMEJCwEze0sJLjCF9iBuDGxRAaGLKk6ZpY09Ig60Jq20jFc9Fgj1Eq2AWPQwIYJO68Gt0Rka2srLvgwcdc2LKH3bjlkfRPwAK6Y8XzTk1l2tuSQuXBagLmuPIuN+GdjhNqHz1h9HpBCSVte1IuhYfBejZXPcEQXQOx08Oyxuf3zmf7Ti4ZVSOSp9UEdPxDCzYppBR//g+h4frUIb09EapPgiD/1lfUVgHzfUk5LbfZU/9u03WeGdyXxBcmEUAO6HbltjsJHpLZXQdWTZxG2QOgM5IAwtnERxEwnAIXyPK9rhLyiBLbSFtrx9ybrNqDS6UwvcEYSo4MbD4EZembhJxBwikGMg2NF8SBonmUW9PWXrc5Cq55r6J22yiGB8yQfDBZxuhsVpmxwmRl1dwbHXf2Qsv4/wYU1dmlkuCQrzfiaRfVCnYNUP8roQU1dfvlwubaUaOxdC0HwJ08hTgp8Bm8IJdS46IGXSoM54c/ZKYT1/u4DS7iPZjHsR1itxLzLVEL2B3zrZeAisxD4IKq5jxKxeudatQIP24FrQOhVYIIxaopfYTJ9t+04zZO+rRLjuNZ+jrfWbOpG/Hky8KIU2ttM1Rs+2hpjsFUAHnD8+J/1nyQJloSZ05Ye+np/0E1gg6cKXYiCHSkgE46P6mlwKtF9mhjKoM=</script>
+  <script src="../assets/card.js?v=262ea0db"></script>
 </body>
 </html>

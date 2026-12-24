@@ -40,6 +40,13 @@
       return '<section class="part"><h2>' + p.h + '</h2>' + p.html + '</section>';
     }).join('');
     $('ps').innerHTML = c.ps || '';
+    if (c.photo) {
+      var ph = new Image();
+      ph.alt = '';
+      ph.src = c.photo;
+      $('portrait').appendChild(ph);
+      $('portrait').hidden = false;
+    }
     $('draft-banner').hidden = !c.draft;
     var sig = $('signature');
     if (c.signature) {
