@@ -37,7 +37,7 @@
     });
     document.title = 'A note for ' + document.querySelector('[data-field="call"]').textContent;
     $('parts').innerHTML = c.parts.map(function (p) {
-      return '<section class="part"><h2>' + p.h + '</h2>' + p.html + '</section>';
+      return '<section class="part">' + (p.h ? '<h2>' + p.h + '</h2>' : '') + p.html + '</section>';
     }).join('');
     $('ps').innerHTML = c.ps || '';
     if (c.photo) {
