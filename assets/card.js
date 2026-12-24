@@ -40,7 +40,10 @@
       return '<section class="part">' + (p.h ? '<h2>' + p.h + '</h2>' : '') + p.html + '</section>';
     }).join('');
     $('ps').innerHTML = c.ps || '';
-    if (c.photo) {
+    if (c.avatar) {
+      $('portrait').innerHTML = c.avatar; // drawn at build time from fixed shapes
+      $('portrait').hidden = false;
+    } else if (c.photo) {
       var ph = new Image();
       ph.alt = '';
       ph.src = c.photo;
@@ -60,6 +63,23 @@
     }
   }
 
+  function confetti() {
+    if (reduced) return;
+    var box = $('confetti'), colors = ['#ff7a59', '#ffc93c', '#3fb6a8', '#5b8def', '#ff8fb1', '#9b7bff'];
+    box.innerHTML = '';
+    for (var i = 0; i < 60; i++) {
+      var s = document.createElement('i');
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random() * .6) + 's';
+      s.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      s.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      if (i % 3 === 0) s.style.borderRadius = '50%';
+      box.appendChild(s);
+    }
+    setTimeout(function () { box.innerHTML = ''; }, 4500);
+  }
+
   function openEnvelope() {
     var env = $('envelope');
     if (env.classList.contains('open')) return;
@@ -70,6 +90,7 @@
       stage.classList.remove('leaving');
       show('letter-stage');
       window.scrollTo(0, 0);
+      confetti();
     }, reduced ? 0 : 1900);
   }
 

@@ -18,11 +18,12 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/card.css?v=2a35fa1b">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/card.css?v=8a6e20ec">
 </head>
 <body class="stage-envelope">
   <div class="dust" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
 
   <main id="envelope-stage" class="envelope-stage" hidden>
     <button class="envelope" id="envelope" type="button" aria-label="Open your note">
@@ -42,10 +43,10 @@
     <article class="letter">
       <div class="draft-banner" id="draft-banner" hidden>Preview: messages and signature still to come</div>
       <header class="letter-head">
-        <div class="portrait" id="portrait" hidden></div>
-        <p class="eyebrow" data-field="team"></p>
+        <div class="portrait-wrap"><div class="portrait" id="portrait" hidden></div><span class="sticker">Thank you!</span></div>
         <h1 data-field="name"></h1>
-        <p class="role" data-field="role"></p>
+        <p class="role"><span data-field="role"></span></p>
+        <p class="team-chip" data-field="team"></p>
       </header>
       <p class="salutation">Dear <span data-field="call"></span>,</p>
       <div id="parts"></div>
@@ -71,7 +72,7 @@
     </div>
   </main>
 
-  <script type="text/plain" id="sealed">6ramQ76RgVJx2BKQi/vt9tozTsBntzwuXFQOXkpwukTpatXIKduozQ2k8Q/owln1tRbIb3UGv0GlaJE66sS+dEHC7XsG3pliGlbm81eFxfpZj/l5t4tyZVb6DZEMTi4BlUYHaCWyIGwy+ExEitFOJBfan7t2F8OglPg+cXB1eWSQU9NRI+9EtyDp+qhv/Ze0qx4sZJ98+unvrOEbp8h641KZLMiYJL8bJ85OxvfVGcykq4aZOg8j0Hx24WJNHddv4l6MUdWDuQRhyymnw+LjdA9jLy6JSdMd71W0bIDz244fxps7pY2MSegGseHwlAP4sJQMP1wxQ8OlU1WIt4sK4pCpIzPWIqLVw2fG8R78O6jRcK91d/nh4dHebhncOAYr1DKe6LQ9eAkEbV/UzHKOcrJZU4oyjFM5Zgdz3VXflyL3ZEZQuuPXajWUSFVCxA0mbo0tud7vsH1O/YzL5xx7uPDJKZYZTx3Of4kV2UePpkQGPIjoqnGagAyUagW25WkPcxr9NZpKdZrZT4xn5TxFrZ5WEi/E3H0yzLpqM1UOxL++2dTPDVnIi451mVW6uaGQyYt6tztCeTXA</script>
-  <script src="../assets/card.js?v=2a35fa1b"></script>
+  <script type="text/plain" id="sealed">oz/USN3fWozEmupoVojq727Gh7JVaJgY+O15sYAj+U8rafOH8JDTVToaeXWz2H5PPp+t6ZB6Z0Dw1hZrMiTj6JPxrwHcOYgOZhhlMuvkBM1spFNKJ7PBDbAFtw8B1YG2hC6hPghKSqm2UiKpfOdEu7qIh5ittSZEAMhZ3REIqFyhzqjpNIz3xcNzhif38lEaz2j7/ALL4F804Eh/Ecc3avEtk6NjGGTOZu2TrTKEt2lO1t8XFJW0KeR2fbqgrDrwx5NOn2VaLsyEtCSOwXEz+QfRbNyTbqXTX5D3Ozv8qYxKAG7O4yBCrJATLhKjCE1KFWucwlAu9F6fgRw+rmzITUgw6FLkwFQmMlxu+nDdWBgcDSdcxiS8nm8W5BRacO0DjPiWWkwyCyvxI+/9YtIA0lg3RiGBLt6qdEV7SU1FIuh7tdkYkMbEX5riz9m9IHKp4kRWMI+oyeclZb/9e+ks6k4rFbB1LeZMFVjvt8+orC2B1xkqad0rcR0L8IHXbFml2IgXwXeahqDmZLtnwiu1TIuE2p2TMQ93Vh/37qni7WqvFr1J90oGSaiTDzj9+yHdrj1mfN3xDjD8sO9e7mNpER//idjAT8M=</script>
+  <script src="../assets/card.js?v=8a6e20ec"></script>
 </body>
 </html>
