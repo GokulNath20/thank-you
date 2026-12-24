@@ -335,3 +335,10 @@ body::after {
 @media print {
   body { background: #fff !important; } body::after { display: none; }
 }
+
+/* quieter sign-off */
+.signoff { margin-top: 20px; padding: 0; background: none; border: 0; text-align: right; }
+.with { font-size: 22px; margin: 0; }
+.sig-img { max-width: 120px; max-height: 50px; margin: 2px 0 0 auto; }
+.from { font-size: 16px; }
+.date { font-size: 12px; }
