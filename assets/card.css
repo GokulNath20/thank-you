@@ -55,7 +55,7 @@ body {
 }
 .envelope:focus-visible { outline: 3px solid var(--gold); outline-offset: 10px; border-radius: 8px; }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.envelope > span { position: absolute; display: block; }
+.envelope > span { position: absolute; }
 .env-back { inset: 0; background: var(--navy); border-radius: 8px; }
 .env-letter {
   left: 6%; right: 6%; top: 6%; height: 88%;
