@@ -67,22 +67,17 @@ body {
   position: absolute; left: 12%; right: 12%; top: 18%; height: 40%;
   background: repeating-linear-gradient(to bottom, var(--line) 0 2px, transparent 2px 16px);
 }
-.env-pocket {
-  inset: 0; z-index: 2; border-radius: 0 0 8px 8px;
-  background:
-    linear-gradient(to top right, var(--navy2) 49.6%, transparent 50%) left / 50.5% 100% no-repeat,
-    linear-gradient(to top left, var(--navy2) 49.6%, transparent 50%) right / 50.5% 100% no-repeat;
-}
+.env-pocket { display: none !important; }
 .env-front {
-  left: 0; right: 0; bottom: 0; height: 58%; z-index: 3;
-  background: linear-gradient(to top, var(--navy) 0%, var(--navy2) 100%);
-  clip-path: polygon(0 34%, 50% 0, 100% 34%, 100% 100%, 0 100%);
-  border-radius: 0 0 8px 8px;
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9%;
+  inset: 0; z-index: 3;
+  background: linear-gradient(to top, #1b2f48 0%, var(--navy2) 100%);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 8px;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7%;
 }
 .env-for { font-family: var(--hand); color: #f3e6cf; font-size: clamp(26px, 7.4vw, 36px); letter-spacing: .5px; }
 .env-flap {
-  left: 0; right: 0; top: 0; height: 56%; z-index: 4;
+  left: 0; right: 0; top: 0; height: 58%; z-index: 4;
   background: linear-gradient(to bottom, #2c4a6e, var(--navy2));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
@@ -90,7 +85,7 @@ body {
   border-top: 2px solid rgba(201,164,106,.5);
 }
 .env-seal {
-  left: 50%; top: 56%; z-index: 5;
+  left: 50%; top: 57%; z-index: 5;
   width: clamp(48px, 13vw, 60px); height: clamp(48px, 13vw, 60px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
