@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Layout check</title>
+<style>body{margin:0;background:#222;color:#eee;font:13px system-ui;display:flex;flex-wrap:wrap;gap:16px;padding:16px;align-items:flex-start}
+figure{margin:0}figcaption{padding:4px 0}iframe{border:0;background:#000;display:block}</style></head><body>
+<script>
+var k = location.hash, q = new URLSearchParams(location.search);
+var page = q.get('p') || './', go = q.get('go'), extra = q.get('x') || '';
+var sizes = (q.get('s') || '320x568,375x667,414x896,1280x800').split(',');
+var scale = parseFloat(q.get('z') || '0.5');
+sizes.forEach(function (s) {
+  var wh = s.split('x').map(Number), w = wh[0], h = wh[1], sc = w > 600 ? scale : 1;
+  var f = document.createElement('figure');
+  var src = page + '?' + (go != null ? 'go=' + go + '&' : '') + extra + k;
+  f.innerHTML = '<figcaption>' + s + (sc < 1 ? ' at ' + sc : '') + '</figcaption>';
+  var fr = document.createElement('iframe'); fr.src = src;
+  fr.style.width = w + 'px'; fr.style.height = h + 'px';
+  if (sc < 1) { var box = document.createElement('div'); box.style.cssText = 'width:' + w*sc + 'px;height:' + h*sc + 'px;overflow:hidden';
+    fr.style.transform = 'scale(' + sc + ')'; fr.style.transformOrigin = '0 0'; box.appendChild(fr); f.appendChild(box); }
+  else f.appendChild(fr);
+  document.body.appendChild(f);
+});
+</script></body></html>
