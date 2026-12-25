@@ -224,6 +224,7 @@
         pdf.save('A note for ' + who + ' from Gokul.pdf');
       }
     } catch (e) {
+      if (q.has('pdftest')) { document.title = 'PDF error ' + (e && e.message); return; }
       $('sheet').hidden = false;
       window.print();
     } finally {
@@ -232,10 +233,18 @@
     }
   }
 
+  function hex(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, w) {
+    var x = hex(a), y = hex(b);
+    return '#' + x.map(function (v, i) { return ('0' + Math.round(v * w + y[i] * (1 - w)).toString(16)).slice(-2); }).join('');
+  }
   function theme(t) {
     var th = themes[t] || themes.pd, r = document.documentElement.style;
     r.setProperty('--ink', th.ink); r.setProperty('--ink-2', th.ink2);
     r.setProperty('--accent', th.accent); r.setProperty('--warm', th.warm);
+    r.setProperty('--accent-lite', mix(th.accent, '#ffffff', .55));
+    r.setProperty('--accent-ink', mix(th.accent, '#24211c', .7));
+    var c = hex(th.accent); r.setProperty('--accent-tint', 'rgba(' + c.join(',') + ',.14)');
     var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = th.ink;
   }
 
