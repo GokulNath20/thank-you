@@ -2,6 +2,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = q.has('rm') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (q.has('rm')) document.documentElement.classList.add('rm');
 
@@ -57,6 +58,7 @@
   function sizeFor(n) { return n < 110 ? 'xl' : n < 170 ? 'lg' : n < 235 ? 'md' : 'sm'; }
 
   var card, slides = [], idx = 0, scenes = [];
+  function roleLine() { return card.role.indexOf(card.team) >= 0 ? card.role : card.role + ' · ' + card.team; }
 
   function buildSlides() {
     var box = $('slides');
@@ -65,6 +67,9 @@
 
     // 1. cover
     var s = el('section', 'slide cover');
+    var cd = el('div', 'cover-duo rise'); cd.style.setProperty('--d', 0);
+    [card.me, card.photo].forEach(function (src) { var b = el('span'); if (src) b.appendChild(img(src, '')); cd.appendChild(b); });
+    s.appendChild(cd);
     s.appendChild(Object.assign(el('p', 'eyebrow rise', 'A note from Gokul'), { style: '--d:0' }));
     var h = el('h1', 'cover-title rise'); h.style.setProperty('--d', 120);
     h.appendChild(el('em', null, 'For'));
@@ -91,7 +96,7 @@
     names.appendChild(el('span', 'amp', '&'));
     names.appendChild(document.createTextNode(card.call));
     s.appendChild(names);
-    var role = el('p', 'pair-role rise', card.role + ' · ' + card.team); role.style.setProperty('--d', 1100);
+    var role = el('p', 'pair-role rise', roleLine()); role.style.setProperty('--d', 1100);
     s.appendChild(role);
     slides.push(s); scenes.push('1');
 
@@ -154,6 +159,7 @@
     });
     $('story').setAttribute('data-scene', scenes[n]);
     var hint = $('tap-hint');
+    hint.textContent = fine ? 'Click or press \u2192 to continue' : 'Tap to continue';
     hint.classList.toggle('show', n >= 1 && n <= 2);
     hint.hidden = n === slides.length - 1;
   }
@@ -167,6 +173,7 @@
 
   function renderPaper() {
     document.querySelectorAll('[data-field]').forEach(function (e) { e.textContent = card[e.getAttribute('data-field')] || ''; });
+    var pr = document.querySelector('.paper-role'); if (pr) pr.textContent = roleLine();
     var pt = $('paper-text'); pt.innerHTML = '';
     (card.msg || '').trim().split(/\n\s*\n/).forEach(function (p) { if (p.trim()) pt.appendChild(el('p', null, p.trim())); });
     $('paper-me').innerHTML = ''; $('paper-you').innerHTML = '';

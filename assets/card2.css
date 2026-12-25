@@ -117,6 +117,10 @@ button { font: inherit; color: inherit; }
 .slide.on .rise { opacity: 1; transform: none; }
 
 /* cover */
+.cover-duo { display: flex; margin-bottom: 26px; }
+.cover-duo span { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--ink-2), 0 0 0 3.5px rgba(255,255,255,.6); background: #2a3245; }
+.cover-duo span + span { margin-left: -12px; }
+.cover-duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
 .cover-title {
   font-family: var(--serif); font-weight: 400; font-optical-sizing: auto;
