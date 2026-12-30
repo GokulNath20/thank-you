@@ -174,6 +174,9 @@
   function renderPaper() {
     document.querySelectorAll('[data-field]').forEach(function (e) { e.textContent = card[e.getAttribute('data-field')] || ''; });
     var pr = document.querySelector('.paper-role'); if (pr) pr.textContent = roleLine();
+    // When the message already opens with their name, the letter needs no extra "Dear X,"
+    var opener = (card.msg || '').slice(0, 40).split(/[,.!]/)[0];
+    document.querySelector('.paper-dear').hidden = opener.indexOf(card.call) >= 0;
     var pt = $('paper-text'); pt.innerHTML = '';
     (card.msg || '').trim().split(/\n\s*\n/).forEach(function (p) { if (p.trim()) pt.appendChild(el('p', null, p.trim())); });
     $('paper-me').innerHTML = ''; $('paper-you').innerHTML = '';
