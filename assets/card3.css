@@ -5,7 +5,7 @@
    can't read it, so the script sets the accent shades below. */
 :root {
   /* photo size: two polaroids and the link must fit the card at any width */
-  --av: clamp(88px, calc((86vw - 76px) / 2), 150px);
+  --av: clamp(84px, calc((90vw - 96px) / 2), 150px);
   --paper: #fffdf8;
   --ink: #2b2722;
   --muted: #7a7064;
@@ -274,11 +274,13 @@ body::after {
 .confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; will-change: transform; }
 @keyframes fall { to { transform: translate3d(40px, 112vh, 0) rotate(540deg); } }
 
-@media (max-width: 420px) {
-  .sticker { right: -10px; top: -26px; }
+@media (max-width: 480px) {
+  .letter-stage { padding-left: 12px; padding-right: 12px; }
+  .letter { padding-left: 5vw; padding-right: 5vw; }
+  .bond { margin: 0 -24px; }
+  .sticker { right: -8px; top: -26px; }
 }
 @media (max-width: 359px) {
-  .letter-stage { padding-left: 10px; padding-right: 10px; }
   .polaroid { padding: 8px 8px 6px; }
   .polaroid figcaption { font-size: 19px; }
   .bond { width: 40px; height: 40px; }
