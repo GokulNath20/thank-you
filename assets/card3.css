@@ -132,6 +132,9 @@ body::after {
   box-shadow: 0 0 26px var(--accent-glow), inset 0 0 18px var(--accent-glow);
   opacity: 0; will-change: transform, opacity;
 }
+.halo { display: none; position: absolute; left: 50%; top: 57%; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.play .halo { display: block; }
+.intro-env { position: relative; z-index: 2; }
 .pulse-glow {
   position: absolute; left: -130px; top: -130px; width: 260px; height: 260px; border-radius: 50%;
   background: radial-gradient(circle, var(--accent-glow), transparent 66%);
@@ -145,9 +148,9 @@ body::after {
 }
 .outline { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; overflow: visible; pointer-events: none; }
 .outline path {
-  fill: none; stroke: var(--accent-light); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-  vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100;
-  filter: drop-shadow(0 0 4px var(--accent-light));
+  fill: none; stroke: var(--accent-light); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 1.5px var(--accent-light));
 }
 .bloom {
   display: none; position: fixed; left: 50%; top: 50%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax;
