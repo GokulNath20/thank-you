@@ -40,7 +40,8 @@
     shades(accents[c.teamKey] || accents.leadership);
     document.querySelectorAll('[data-field]').forEach(function (el) { el.textContent = c[el.getAttribute('data-field')] || ''; });
     document.title = 'A note for ' + c.call;
-    $('role').textContent = c.role.indexOf(c.team) >= 0 ? c.role : c.role + ' \u00b7 ' + c.team;
+    if (!c.role) $('role').hidden = true;
+    else $('role').textContent = c.role.indexOf(c.team) >= 0 ? c.role : c.role + ' \u00b7 ' + c.team;
     // When the message already opens with their name, it needs no extra "Dear X,"
     var opener = (c.msg || '').slice(0, 40).split(/[,.!]/)[0];
     $('dear').hidden = opener.indexOf(c.call) >= 0;
