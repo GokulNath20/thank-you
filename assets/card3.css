@@ -67,9 +67,8 @@ body::after {
   pointer-events: auto; cursor: pointer;
 }
 .intro-env { will-change: transform, opacity; }
+.intro-stage { --seal-size: clamp(48px, 13vw, 60px); --w: min(84vw, 420px); --h: calc(var(--w) * .64); position: relative; width: var(--w); height: var(--h); }
 .envelope {
-  --w: min(84vw, 420px);
-  --h: calc(var(--w) * .64);
   position: relative; width: var(--w); height: var(--h);
   perspective: 1100px;
   filter: drop-shadow(0 30px 40px rgba(0,0,0,.5));
@@ -119,12 +118,43 @@ body::after {
   opacity: 0;
 }
 
-.play .intro-env { animation: envIn .95s var(--ease-settle) .1s both, envOut .5s cubic-bezier(.55,0,.75,.2) 2.25s forwards; }
-.play .env-seal { animation: sealPop .38s cubic-bezier(.5,0,.6,1) 1s forwards; }
-.play .env-flap { animation: flapOpen .55s cubic-bezier(.45,0,.25,1) 1.18s forwards; }
-.play .env-letter { animation: letterUp .8s var(--ease-out) 1.6s forwards; }
-.play .skip-hint { animation: hintIn .5s ease .7s forwards, fadeOut .3s ease 2.2s forwards; }
-.play .intro { animation: fadeOut .35s ease 2.6s forwards; }
+.play .intro-env { animation: envIn .95s var(--ease-settle) 2.1s both, envOut .5s cubic-bezier(.55,0,.75,.2) 4.25s forwards; }
+.play .env-seal { animation: sealPop .38s cubic-bezier(.5,0,.6,1) 3.0s forwards; }
+.play .env-flap { animation: flapOpen .55s cubic-bezier(.45,0,.25,1) 3.18s forwards; }
+.play .env-letter { animation: letterUp .8s var(--ease-out) 3.6s forwards; }
+.play .skip-hint { animation: hintIn .5s ease .5s forwards, fadeOut .3s ease 4.2s forwards; }
+.play .intro { animation: fadeOut .35s ease 4.6s forwards; }
+
+/* the pulse: the seal beats three times with glowing rings, then the envelope drops onto it */
+.pulse { display: none; position: absolute; left: 50%; top: 57%; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.pulse i {
+  position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%;
+  border: 2px solid var(--accent-light);
+  box-shadow: 0 0 26px var(--accent-glow), inset 0 0 18px var(--accent-glow);
+  opacity: 0; will-change: transform, opacity;
+}
+.pulse-glow {
+  position: absolute; left: -120px; top: -120px; width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), transparent 66%);
+  opacity: .35; will-change: transform, opacity;
+}
+.pulse-seal {
+  position: absolute; left: calc(var(--seal-size) / -2); top: calc(var(--seal-size) / -2); width: var(--seal-size); height: var(--seal-size); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c4473f, #9e2b2b 60%, #6e1a1a);
+  box-shadow: 0 3px 10px rgba(0,0,0,.4), 0 0 22px rgba(196,71,63,.55), inset 0 0 0 4px rgba(255,255,255,.08);
+  color: #f6e3d6; font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 6vw, 28px);
+  display: flex; align-items: center; justify-content: center; will-change: transform;
+}
+.play .pulse { display: block; animation: fadeIn .4s ease both, fadeOut .3s ease 2.55s forwards; }
+.play .pulse i { animation: ring 1.3s cubic-bezier(.2,.6,.35,1) both; }
+.play .pulse i:nth-of-type(1) { animation-delay: .2s; }
+.play .pulse i:nth-of-type(2) { animation-delay: .85s; }
+.play .pulse i:nth-of-type(3) { animation-delay: 1.5s; }
+.play .pulse-seal { animation: beat .65s ease-in-out .2s 3; }
+.play .pulse-glow { animation: glow .65s ease-in-out .2s 3; }
+@keyframes ring { 0% { transform: scale(.45); opacity: 0; } 14% { opacity: .85; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes beat { 0%, 100% { transform: scale(1); } 28% { transform: scale(1.14); } 52% { transform: scale(.97); } }
+@keyframes glow { 0%, 100% { transform: scale(1); opacity: .35; } 28% { transform: scale(1.1); opacity: 1; } }
 
 @keyframes envIn {
   0% { transform: translateY(-75vh) rotate(-9deg); opacity: 0; }
@@ -167,18 +197,18 @@ body::after {
 }
 .letter > * { position: relative; }
 
-.play .letter { animation: cardUnfold .85s var(--ease-out) 2.5s both; }
-.play .letter::before { animation: fadeIn .5s ease 2.6s both; }
-.play .polaroid.me { animation: dropMe .6s var(--ease-settle) 2.8s both; }
-.play .polaroid.you { animation: dropYou .6s var(--ease-settle) 2.92s both; }
-.play .bond { animation: pop .45s var(--ease-settle) 3.15s both; }
-.play .sticker { animation: popSticker .5s var(--ease-settle) 3.25s both; }
-.play .letter-head h1 { animation: fadeUp .55s var(--ease-out) 2.95s both; }
-.play .role { animation: fadeUp .55s var(--ease-out) 3.03s both; }
-.play .salutation { animation: fadeUp .55s var(--ease-out) 3.11s both; }
-.play .part { animation: fadeUp .6s var(--ease-out) 3.18s both; }
-.play .signoff { animation: fadeUp .55s var(--ease-out) 3.28s both; }
-.play .actions, .play .draft-banner { animation: fadeUp .55s var(--ease-out) 3.36s both; }
+.play .letter { animation: cardUnfold .85s var(--ease-out) 4.5s both; }
+.play .letter::before { animation: fadeIn .5s ease 4.6s both; }
+.play .polaroid.me { animation: dropMe .6s var(--ease-settle) 4.8s both; }
+.play .polaroid.you { animation: dropYou .6s var(--ease-settle) 4.92s both; }
+.play .bond { animation: pop .45s var(--ease-settle) 5.15s both; }
+.play .sticker { animation: popSticker .5s var(--ease-settle) 5.25s both; }
+.play .letter-head h1 { animation: fadeUp .55s var(--ease-out) 4.95s both; }
+.play .role { animation: fadeUp .55s var(--ease-out) 5.03s both; }
+.play .salutation { animation: fadeUp .55s var(--ease-out) 5.11s both; }
+.play .part { animation: fadeUp .6s var(--ease-out) 5.18s both; }
+.play .signoff { animation: fadeUp .55s var(--ease-out) 5.28s both; }
+.play .actions, .play .draft-banner { animation: fadeUp .55s var(--ease-out) 5.36s both; }
 
 @keyframes cardUnfold {
   0% { transform: translateY(-6vh) scale(.62, .16); opacity: 0; }

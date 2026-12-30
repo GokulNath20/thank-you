@@ -4,7 +4,7 @@
   var reduced = q.get('rm') === '1' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var root = document.documentElement;
   var card = null, endTimer = 0, failSafe = 0;
-  var LENGTH = 3950; // ms, the whole opening
+  var LENGTH = 5950; // ms, the whole opening
 
   function show(stage) {
     ['letter-stage', 'locked-stage'].forEach(function (id) { $(id).hidden = id !== stage; });
@@ -106,7 +106,7 @@
     root.classList.add('play');
     endTimer = setTimeout(finish, LENGTH);
     var t = parseFloat(q.get('t'));
-    if (isNaN(t)) setTimeout(function () { if (root.classList.contains('play')) confetti(); }, 3100);
+    if (isNaN(t)) setTimeout(function () { if (root.classList.contains('play')) confetti(); }, 5100);
     failSafe = setTimeout(finish, LENGTH + 1500); // never leave the message hidden
     // Test hook: ?t=1.4 freezes the opening at 1.4 s for a screenshot.
     if (!isNaN(t) && document.getAnimations) {
