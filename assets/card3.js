@@ -176,7 +176,7 @@
     dust();
     try {
       $('intro').addEventListener('pointerdown', skip);
-      document.addEventListener('keydown', function (e) { if (root.classList.contains('play')) finish(); });
+      document.addEventListener('keydown', function (e) { if (root.classList.contains('play')) { e.preventDefault(); finish(); } });
       $('replay').addEventListener('click', play);
       $('replay-fab').addEventListener('click', play);
       $('save-pdf').addEventListener('click', savePdf);
