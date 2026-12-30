@@ -4,6 +4,8 @@
    Animations move transform and opacity only. No color-mix(): the PDF renderer
    can't read it, so the script sets the accent shades below. */
 :root {
+  /* photo size: two polaroids and the link must fit the card at any width */
+  --av: clamp(88px, calc((86vw - 76px) / 2), 150px);
   --paper: #fffdf8;
   --ink: #2b2722;
   --muted: #7a7064;
@@ -210,7 +212,7 @@ body::after {
 }
 .polaroid.me { transform: rotate(-7deg) translateY(6px); }
 .polaroid.you { transform: rotate(6deg); }
-.av { position: relative; width: 150px; height: 150px; border-radius: 4px; overflow: hidden; background: #eee; }
+.av { position: relative; width: var(--av); height: var(--av); border-radius: 4px; overflow: hidden; background: #eee; }
 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .polaroid figcaption {
   font-family: var(--hand); font-weight: 700; font-size: 22px; color: #3b3530; text-align: center; margin-top: 6px; line-height: 1;
@@ -273,12 +275,10 @@ body::after {
 @keyframes fall { to { transform: translate3d(40px, 112vh, 0) rotate(540deg); } }
 
 @media (max-width: 420px) {
-  .av { width: 116px; height: 116px; }
   .sticker { right: -10px; top: -26px; }
 }
 @media (max-width: 359px) {
   .letter-stage { padding-left: 10px; padding-right: 10px; }
-  .av { width: 94px; height: 94px; }
   .polaroid { padding: 8px 8px 6px; }
   .polaroid figcaption { font-size: 19px; }
   .bond { width: 40px; height: 40px; }
@@ -302,7 +302,7 @@ body::after {
 .pdf-host .letter { max-width: none; width: 760px; border-radius: 0; box-shadow: none; animation: none !important; transform: none !important; opacity: 1 !important; }
 .pdf-host .letter * { animation: none !important; }
 .pdf-host .actions, .pdf-host .draft-banner { display: none !important; }
-.pdf-host .av { width: 150px; height: 150px; }
+.pdf-host { --av: 150px; }
 .pdf-host .sticker { right: -46px; top: -18px; }
 
 @media (prefers-reduced-motion: reduce) {
