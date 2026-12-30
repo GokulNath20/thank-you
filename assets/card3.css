@@ -117,7 +117,7 @@ body::after {
   opacity: 0;
 }
 
-.play .intro-env { animation: envIn .95s var(--ease-settle) .1s both, envOut .55s cubic-bezier(.55,0,.75,.2) 2.3s forwards; }
+.play .intro-env { animation: envIn .95s var(--ease-settle) .1s both, envOut .5s cubic-bezier(.55,0,.75,.2) 2.25s forwards; }
 .play .env-seal { animation: sealPop .38s cubic-bezier(.5,0,.6,1) 1s forwards; }
 .play .env-flap { animation: flapOpen .55s cubic-bezier(.45,0,.25,1) 1.18s forwards; }
 .play .env-letter { animation: letterUp .8s var(--ease-out) 1.6s forwards; }
@@ -165,8 +165,8 @@ body::after {
 }
 .letter > * { position: relative; }
 
-.play .letter { animation: cardUnfold .85s var(--ease-out) 2.35s both; }
-.play .letter::before { animation: fadeIn .5s ease 2.45s both; }
+.play .letter { animation: cardUnfold .85s var(--ease-out) 2.5s both; }
+.play .letter::before { animation: fadeIn .5s ease 2.6s both; }
 .play .polaroid.me { animation: dropMe .6s var(--ease-settle) 2.8s both; }
 .play .polaroid.you { animation: dropYou .6s var(--ease-settle) 2.92s both; }
 .play .bond { animation: pop .45s var(--ease-settle) 3.15s both; }
