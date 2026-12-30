@@ -2,7 +2,8 @@
 <style>body{margin:0;background:#1b1b1f;color:#eee;font:13px system-ui;display:flex;flex-wrap:wrap;gap:14px;padding:14px;align-items:flex-start}
 figure{margin:0}figcaption{padding:4px 0}iframe{border:0;background:#000;display:block;border-radius:14px}</style></head><body>
 <script>
-var k = location.hash, q = new URLSearchParams(location.search);
+var inHash = location.hash.indexOf('#f=') === 0; // frame list with per-card keys stays in the #fragment, never sent to the server
+var k = inHash ? '' : location.hash, q = new URLSearchParams(inHash ? location.hash.slice(1) : location.search);
 var frames = q.get('f') ? q.get('f').split(',').map(function (f) { var a = f.split('~'); return { p: a[0] || './', go: a[1], x: a[2] || '', s: a[3] || '375x667', c: a[4] || '' }; })
   : (q.get('s') || '320x568,375x667,414x896,1280x800').split(',').map(function (s) { return { p: q.get('p') || './', go: q.get('go'), x: q.get('x') || '', s: s, c: '' }; });
 var scale = parseFloat(q.get('z') || '0.5');
