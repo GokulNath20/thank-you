@@ -9,7 +9,8 @@ var scale = parseFloat(q.get('z') || '0.5');
 frames.forEach(function (fr0) {
   var wh = fr0.s.split('x').map(Number), w = wh[0], h = wh[1], sc = w > 600 ? scale : 1;
   var f = document.createElement('figure');
-  var src = fr0.p + '?' + (fr0.go ? 'go=' + fr0.go + '&' : '') + fr0.x.replace(/;/g, '&') + k;
+  var kk = k, mk = fr0.x.match(/(?:^|;)k=([^;]+)/); if (mk) { kk = '#' + mk[1]; fr0.x = fr0.x.replace(/(?:^|;)k=[^;]+/, ''); }
+  var src = fr0.p + '?' + (fr0.go ? 'go=' + fr0.go + '&' : '') + fr0.x.replace(/;/g, '&') + kk;
   f.innerHTML = '<figcaption>' + (fr0.c || fr0.s) + '</figcaption>';
   var fr = document.createElement('iframe'); fr.src = src;
   fr.style.width = w + 'px'; fr.style.height = h + 'px';
