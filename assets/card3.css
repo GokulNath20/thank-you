@@ -76,7 +76,7 @@ body::after {
 .envelope > span { position: absolute; }
 .env-back { inset: 0; background: var(--accent-deep); border-radius: 14px; z-index: 0; }
 .env-flap {
-  left: 0; right: 0; top: 0; height: 58%; z-index: 1;
+  left: 0; right: 0; top: 0; height: 52%; z-index: 1;
   background: linear-gradient(to bottom, var(--accent-light), var(--accent));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
@@ -97,13 +97,13 @@ body::after {
 .env-front {
   inset: 0; z-index: 3;
   background: linear-gradient(to top, var(--accent-deeper) 0%, var(--accent) 100%);
-  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
   border-radius: 14px;
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7%;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5%;
 }
-.env-for { font-family: var(--hand); font-weight: 700; color: #fff; font-size: clamp(26px, 7.4vw, 36px); letter-spacing: .5px; }
+.env-for { font-family: var(--hand); font-weight: 700; color: #fff; font-size: clamp(20px, 6vw, 32px); line-height: 1.15; letter-spacing: .5px; white-space: nowrap; }
 .env-seal {
-  left: 50%; top: 57%; z-index: 5;
+  left: 50%; top: 51%; z-index: 5;
   width: clamp(48px, 13vw, 60px); height: clamp(48px, 13vw, 60px);
   margin: calc(clamp(48px, 13vw, 60px) / -2) 0 0 calc(clamp(48px, 13vw, 60px) / -2);
   border-radius: 50%;
@@ -125,14 +125,14 @@ body::after {
    0.6  beat 1: a ring spreads and its light draws the envelope's outline
    1.5  beat 2: the wave fills the envelope in and the seal forms
    2.6  beat 3: the seal pops, the flap opens, the letter rises and unfolds into the card */
-.pulse { display: none; position: absolute; left: 50%; top: 57%; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.pulse { display: none; position: absolute; left: 50%; top: 51%; width: 0; height: 0; z-index: 6; pointer-events: none; }
 .pulse i {
   position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%;
   border: 2px solid var(--accent-light);
   box-shadow: 0 0 26px var(--accent-glow), inset 0 0 18px var(--accent-glow);
   opacity: 0; will-change: transform, opacity;
 }
-.halo { display: none; position: absolute; left: 50%; top: 57%; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.halo { display: none; position: absolute; left: 50%; top: 51%; width: 0; height: 0; z-index: 0; pointer-events: none; }
 .play .halo { display: block; }
 .intro-env { position: relative; z-index: 2; }
 .pulse-glow {
