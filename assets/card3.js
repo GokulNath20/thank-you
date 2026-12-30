@@ -105,10 +105,10 @@
     $('intro').hidden = false;
     root.classList.add('play');
     endTimer = setTimeout(finish, LENGTH);
-    setTimeout(function () { if (root.classList.contains('play')) confetti(); }, 3100);
+    var t = parseFloat(q.get('t'));
+    if (isNaN(t)) setTimeout(function () { if (root.classList.contains('play')) confetti(); }, 3100);
     failSafe = setTimeout(finish, LENGTH + 1500); // never leave the message hidden
     // Test hook: ?t=1.4 freezes the opening at 1.4 s for a screenshot.
-    var t = parseFloat(q.get('t'));
     if (!isNaN(t) && document.getAnimations) {
       clearTimeout(endTimer); clearTimeout(failSafe);
       requestAnimationFrame(function () {

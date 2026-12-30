@@ -276,6 +276,14 @@ body::after {
   .av { width: 116px; height: 116px; }
   .sticker { right: -10px; top: -26px; }
 }
+@media (max-width: 359px) {
+  .letter-stage { padding-left: 10px; padding-right: 10px; }
+  .av { width: 94px; height: 94px; }
+  .polaroid { padding: 8px 8px 6px; }
+  .polaroid figcaption { font-size: 19px; }
+  .bond { width: 40px; height: 40px; }
+  .sticker { right: -4px; top: -28px; font-size: 13px; }
+}
 
 /* ---------- locked ---------- */
 .locked-stage { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
